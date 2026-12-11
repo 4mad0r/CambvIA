@@ -1,0 +1,121 @@
+@import 'tailwindcss';
+
+/* Clases: Tailwind escanea automáticamente los .html del proyecto */
+
+/* ---------- Fuente IBM Plex Sans (auto-alojada en assets/fonts) ---------- */
+@font-face {
+  font-family: 'IBM Plex Sans Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 700;
+  src: url('../fonts/ibm-plex-sans-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 700;
+  src: url('../fonts/ibm-plex-sans-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ---------- Tokens de marca CambvIA ---------- */
+@theme {
+  --font-sans: 'IBM Plex Sans Variable', 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #000000;         /* texto */
+  --color-paper: #ffffff;       /* fondo */
+  --color-accent: #d20c54;      /* resalte */
+  --color-accent-dark: #a8093f;
+  --color-accent-soft: #fbe7ee;
+  --color-box: #e5f6ff;         /* cajas */
+  --color-box-strong: #c7eaff;
+  --color-muted: #4b5563;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-paper font-sans text-ink;
+  }
+  :target,
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+  ::selection {
+    @apply bg-accent text-white;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+}
+
+/* ---------- Utilidades reutilizables ---------- */
+@utility container-page {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}
+
+@utility eyebrow {
+  @apply text-xs font-semibold tracking-[0.2em] text-accent uppercase;
+}
+
+@utility btn {
+  @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg px-6 py-3.5 text-sm font-semibold
+    transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+}
+
+@utility btn-primary {
+  @apply btn bg-accent text-white shadow-lg shadow-accent/25 hover:-translate-y-0.5 hover:bg-accent-dark;
+}
+
+@utility btn-outline {
+  @apply btn bg-white text-ink ring-1 ring-ink ring-inset hover:bg-ink hover:text-white;
+}
+
+@utility btn-dark {
+  @apply btn bg-ink text-white hover:bg-accent;
+}
+
+/* ---------- Animaciones ---------- */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1; transform: none; }
+}
+
+#sticky-cta {
+  transform: translateY(120%);
+  transition: transform 0.3s ease;
+}
+#sticky-cta.is-visible {
+  transform: none;
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+.marquee:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* ---------- Calendly ----------
+   widget.css de Calendly pone el iframe en display:inline. Junto con nuestros estilos eso impide que
+   el widget calcule su altura (data-resize) y se queda en 2 px. En bloque funciona correctamente. */
+.calendly-inline-widget iframe {
+  display: block;
+}

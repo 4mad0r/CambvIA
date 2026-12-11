@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Página no encontrada · CambvIA</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <!-- Calendly: estilos del popup -->
+    <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" />
+    <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+    <script defer src="/assets/js/main.js"></script>
+  </head>
+  <body class="flex min-h-dvh flex-col" data-pixel-id="" data-youtube-id="">
+    <header class="border-b border-ink/10 bg-white">
+      <div class="container-page flex h-16 items-center justify-between">
+        <a href="/" class="text-xl font-bold tracking-tight" aria-label="CambvIA, inicio">Cambv<span class="text-accent">IA</span></a>
+        <!-- Calendly popup: abre el calendario en una ventana emergente (si Calendly no ha cargado, abre el enlace en otra pestaña) -->
+        <a href="https://calendly.com/angelalopam/llamada-de-demostracion" target="_blank" rel="noopener" data-calendly-popup onclick="if (window.Calendly) { Calendly.initPopupWidget({ url: 'https://calendly.com/angelalopam/llamada-de-demostracion' }); return false; }" class="btn-outline px-4 py-2">Agenda demo</a>
+      </div>
+    </header>
+
+    <main id="main" class="container-page grid flex-1 place-items-center py-24 text-center">
+      <div>
+        <p class="text-7xl font-bold text-accent">404</p>
+        <h1 class="mt-4 text-2xl font-bold uppercase">Página no encontrada</h1>
+        <p class="mt-3 text-muted">La página que buscas no existe o se ha movido.</p>
+        <a href="/" class="btn-primary mt-8">Volver al inicio</a>
+      </div>
+    </main>
+
+    <footer class="bg-box py-8 text-center text-xs text-muted">
+      © <span data-year>2026</span> CambvIA ·
+      <a href="/privacidad.html" class="hover:text-accent">Privacidad</a> ·
+      <a href="/aviso-legal.html" class="hover:text-accent">Aviso legal</a> ·
+      <button type="button" data-cookie-settings class="cursor-pointer hover:text-accent">Cookies</button>
+    </footer>
+
+    <div id="cookie-banner" role="dialog" aria-live="polite" aria-label="Preferencias de cookies" hidden class="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-2xl rounded-2xl bg-white p-5 shadow-2xl ring-1 ring-ink/10 sm:inset-x-6 sm:bottom-6">
+      <p class="text-sm text-muted">
+        Usamos cookies propias y de terceros (Meta) para medir y mejorar nuestras campañas. Puedes aceptarlas o
+        rechazarlas. Más información en la <a href="/privacidad.html" class="font-medium text-accent underline">política de privacidad</a>.
+      </p>
+      <div class="mt-4 flex flex-wrap justify-end gap-2">
+        <button type="button" class="btn-outline py-2.5" data-consent="denied">Rechazar</button>
+        <button type="button" class="btn-primary py-2.5" data-consent="granted">Aceptar</button>
+      </div>
+    </div>
+  </body>
+</html>

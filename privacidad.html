@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacidad y cookies · CambvIA</title>
+    <meta name="robots" content="index,follow" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <!-- Calendly: estilos del popup -->
+    <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" />
+    <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <script defer src="assets/js/main.js"></script>
+  </head>
+  <body class="flex min-h-dvh flex-col" data-pixel-id="" data-youtube-id="">
+    <header class="border-b border-ink/10 bg-white">
+      <div class="container-page flex h-16 items-center justify-between">
+        <a href="index.html" class="text-xl font-bold tracking-tight" aria-label="CambvIA, inicio">Cambv<span class="text-accent">IA</span></a>
+        <!-- Calendly popup: abre el calendario en una ventana emergente (si Calendly no ha cargado, abre el enlace en otra pestaña) -->
+        <a href="https://calendly.com/angelalopam/llamada-de-demostracion" target="_blank" rel="noopener" data-calendly-popup onclick="if (window.Calendly) { Calendly.initPopupWidget({ url: 'https://calendly.com/angelalopam/llamada-de-demostracion' }); return false; }" class="btn-outline px-4 py-2">Agenda demo</a>
+      </div>
+    </header>
+
+    <main id="main" class="container-page max-w-3xl flex-1 py-16">
+      <h1 class="text-3xl font-bold uppercase">Política de privacidad y cookies</h1>
+      <div class="mt-8 space-y-5 text-muted [&_h2]:mt-10 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-ink [&_strong]:text-ink">
+        <p class="rounded-xl bg-accent-soft p-4 text-sm"><strong>Plantilla orientativa.</strong> Revísala con un profesional antes de publicar.</p>
+
+        <h2>1. Responsable del tratamiento</h2>
+        <p>[Razón social], NIF [—], domicilio en [—]. Email de contacto: <a class="text-accent underline" href="mailto:hola@cambvia.com">hola@cambvia.com</a>.</p>
+
+        <h2>2. Datos que tratamos y finalidad</h2>
+        <p>Cuando reservas una demo a través de Calendly nos facilitas tu nombre, email y las respuestas al formulario. Los usamos exclusivamente para gestionar la reunión y comunicarnos contigo sobre ella.</p>
+
+        <h2>3. Base legal</h2>
+        <p>Tu consentimiento y la aplicación de medidas precontractuales a petición tuya (art. 6.1.a y 6.1.b RGPD).</p>
+
+        <h2>4. Encargados y terceros</h2>
+        <p><strong>Calendly LLC</strong> (gestión de citas) y <strong>Meta Platforms Ireland Ltd.</strong> (medición publicitaria, solo con tu consentimiento). Pueden implicar transferencias internacionales amparadas en el EU-US Data Privacy Framework.</p>
+
+        <h2>5. Cookies</h2>
+        <p>Solo si las aceptas, usamos el píxel de Meta para medir la eficacia de nuestros anuncios. El calendario de reservas (Calendly) y el vídeo (YouTube, en modo de privacidad mejorada) pueden establecer cookies técnicas propias al utilizarlos.</p>
+        <p>Puedes cambiar tu decisión cuando quieras: <button type="button" data-cookie-settings class="cursor-pointer font-semibold text-accent underline">configurar cookies</button>.</p>
+
+        <h2>6. Conservación</h2>
+        <p>Conservamos los datos mientras exista la relación y, después, durante los plazos legales aplicables.</p>
+
+        <h2>7. Tus derechos</h2>
+        <p>Acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a hola@cambvia.com. También puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
+      </div>
+    </main>
+
+    <footer class="bg-box py-8 text-center text-xs text-muted">
+      © <span data-year>2026</span> CambvIA ·
+      <a href="privacidad.html" class="hover:text-accent">Privacidad</a> ·
+      <a href="aviso-legal.html" class="hover:text-accent">Aviso legal</a> ·
+      <button type="button" data-cookie-settings class="cursor-pointer hover:text-accent">Cookies</button>
+    </footer>
+
+    <div id="cookie-banner" role="dialog" aria-live="polite" aria-label="Preferencias de cookies" hidden class="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-2xl rounded-2xl bg-white p-5 shadow-2xl ring-1 ring-ink/10 sm:inset-x-6 sm:bottom-6">
+      <p class="text-sm text-muted">
+        Usamos cookies propias y de terceros (Meta) para medir y mejorar nuestras campañas. Puedes aceptarlas o
+        rechazarlas. Más información en la <a href="privacidad.html" class="font-medium text-accent underline">política de privacidad</a>.
+      </p>
+      <div class="mt-4 flex flex-wrap justify-end gap-2">
+        <button type="button" class="btn-outline py-2.5" data-consent="denied">Rechazar</button>
+        <button type="button" class="btn-primary py-2.5" data-consent="granted">Aceptar</button>
+      </div>
+    </div>
+  </body>
+</html>
