@@ -11,8 +11,7 @@ assets/
 ├─ css/styles.css   ← generado desde src/styles/main.css (Tailwind CSS 4)
 ├─ js/main.js       ← generado desde src/main.ts + src/lib/*.ts (TypeScript)
 ├─ fonts/           ← IBM Plex Sans auto-alojada
-├─ img/             ← tus imágenes
-└─ favicon.svg
+└─ img/             ← tus imágenes (img/logo/: símbolo de CambvIA en SVG y PNG)
 ```
 
 **Solo necesitas recompilar si cambias clases de Tailwind en los HTML, el CSS o el TypeScript.** Requisito: Node.js 22 o superior.
@@ -45,9 +44,21 @@ El dominio `https://www.cambvia.com` aparece en los `<head>`, en `sitemap.xml` y
 | Fondo | `#FFFFFF` | `bg-paper` |
 | Resalte | `#D20C54` | `bg-accent`, `text-accent` |
 | Cajas | `#E5F6FF` | `bg-box` |
-| Texto | `#000000` | `text-ink`, `bg-ink` |
+| Texto y negro de marca | `#0B0B0C` | `text-ink`, `bg-ink` |
 
 Botones: `btn-primary`, `btn-outline`, `btn-dark`.
+
+## Logo y formas
+
+- **Logo:** clase `cambvia-logo` (en `src/styles/main.css`, del paquete de marca). El símbolo es un SVG en línea y el texto «Cambv**IA**» usa IBM Plex Sans 600. Variantes:
+  - `cambvia-logo--header`: cabecera.
+  - `cambvia-logo--footer`: pie, con el lema «Tecnología y marketing digital».
+  - `cambvia-logo--dark`: sobre fondo oscuro.
+
+  `font-size` escala todo el logo.
+- **Normas:** símbolo de 16 px como mínimo y logo completo de 120 px de ancho como mínimo. Alrededor, deja un espacio igual al lado del cuadrado rosa. No deformes, gires ni cambies los colores.
+- **Formas de la web:** solo las del símbolo, el arco y el cuadrado. Los puntos, los iconos de verificación, el botón de play y los «+» son cuadrados. El símbolo aparece como marca de agua en el hero y en el CTA final. No se usan círculos ni formas geométricas decorativas.
+- **Favicons** (en la raíz): `favicon.svg`, `favicon.ico` (16 y 32 px), `favicon-16.png`, `favicon-32.png`, `apple-touch-icon.png` (180 px) e `icon-512.png`.
 
 ## Integraciones
 
@@ -62,10 +73,10 @@ Hay dos integraciones, las dos con el evento `https://calendly.com/angelalopam/l
    - La caja tiene 680 px de ancho máximo. A ese ancho Calendly ocupa todo el espacio sin márgenes grises.
    - `data-resize="true"` ajusta la altura al contenido, así que la caja encaja exacta con el widget.
    - El ajuste solo funciona con la web servida por `http://` o `https://` (`npm run dev` o el hosting). Abriendo el archivo con doble clic se queda en 700 px.
-2. **Popup** en el botón "Agenda demo" de la cabecera de todas las páginas (`Calendly.initPopupWidget`). Si Calendly aún no ha cargado, el enlace abre el calendario en otra pestaña.
+2. **Popup** en el botón "Agenda tu llamada" de la cabecera de todas las páginas (`Calendly.initPopupWidget`). Si Calendly aún no ha cargado, el enlace abre el calendario en otra pestaña.
    - Necesita `widget.css` en el `<head>`. `src/styles/main.css` incluye un arreglo (`iframe { display:block }`) para que ese CSS no rompa el ajuste de altura del inline.
 
-Para cambiar de evento, sustituye la URL en el `data-url` del inline y en el botón "Agenda demo" de cada página.
+Para cambiar de evento, sustituye la URL en el `data-url` del inline y en el botón "Agenda tu llamada" de cada página.
 
 **Cookies:** Calendly muestra su propio aviso de cookies dentro del widget y del popup. El banner de la web gestiona solo el Pixel de Meta.
 
@@ -102,4 +113,4 @@ En móvil hay además una barra con el botón de reserva fija abajo.
 - [ ] Revisar con un profesional `privacidad.html` y `aviso-legal.html` (son plantillas).
 
 ## Despliegue
-Ejecuta `npm run build` y sube al hosting los `.html`, `sitemap.xml`, `robots.txt` y la carpeta `assets/`. Sirve Netlify, Vercel, Cloudflare Pages o cualquier hosting estático. No hace falta subir `src/`, `scripts/` ni `node_modules/`.
+Ejecuta `npm run build` y sube al hosting los `.html`, `sitemap.xml`, `robots.txt`, los favicons de la raíz y la carpeta `assets/`. Sirve Netlify, Vercel, Cloudflare Pages o cualquier hosting estático. No hace falta subir `src/`, `scripts/` ni `node_modules/`.

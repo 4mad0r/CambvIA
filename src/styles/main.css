@@ -24,7 +24,7 @@
 @theme {
   --font-sans: 'IBM Plex Sans Variable', 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
 
-  --color-ink: #000000;         /* texto */
+  --color-ink: #0b0b0c;         /* texto y negro de marca */
   --color-paper: #ffffff;       /* fondo */
   --color-accent: #d20c54;      /* resalte */
   --color-accent-dark: #a8093f;
@@ -80,6 +80,36 @@
 @utility btn-dark {
   @apply btn bg-ink text-white hover:bg-accent;
 }
+
+/* ---------- Logo CambvIA (de cambvia-logo.html del paquete de marca) ----------
+   font-size escala todo el logo: el símbolo mide 1,5 veces el texto. */
+.cambvia-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36em;
+  font-size: 48px;
+  text-decoration: none;
+  color: #0b0b0c;
+}
+.cambvia-logo svg { width: 1.5em; height: 1.5em; flex: none; }
+.cambvia-logo__name { font-weight: 600; letter-spacing: -0.035em; line-height: 0.9; }
+.cambvia-logo__name b { font-weight: 600; color: #d20c54; }
+.cambvia-logo__ring { stroke: #0b0b0c; }
+.cambvia-logo__square { fill: #d20c54; }
+.cambvia-logo__text { display: flex; flex-direction: column; gap: 0.14em; }
+.cambvia-logo__tag {
+  font-size: max(10px, 0.14em);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #5a5f66;
+}
+/* Sobre fondo oscuro */
+.cambvia-logo--dark { color: #ffffff; }
+.cambvia-logo--dark .cambvia-logo__ring { stroke: #ffffff; }
+.cambvia-logo--dark .cambvia-logo__tag { color: #b8bdc4; }
+/* Tamaños usados en la web (logo completo: mínimo 120 px de ancho) */
+.cambvia-logo--header { font-size: 22px; }
+.cambvia-logo--footer { font-size: 30px; }
 
 /* ---------- Animaciones ---------- */
 [data-reveal] {

@@ -13,6 +13,16 @@ export function initVideo(): void {
 
     const thumb = btn.querySelector<HTMLImageElement>('[data-video-thumb]');
     if (thumb) {
+      // maxresdefault solo existe en vídeos de 720p o más; si falta, YouTube devuelve una imagen gris
+      // de 120 px de ancho (o un error). En ese caso se usa hqdefault, que existe siempre.
+      const fallback = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+      const useFallback = () => {
+        if (thumb.src !== fallback) thumb.src = fallback;
+      };
+      thumb.addEventListener('load', () => {
+        if (thumb.naturalWidth <= 120) useFallback();
+      });
+      thumb.addEventListener('error', useFallback);
       thumb.src = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
       thumb.hidden = false;
     }
